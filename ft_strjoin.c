@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/07 19:42:26 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/07 20:20:15 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/08 02:03:33 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,30 +16,34 @@ char	*ft_strjoin(char const *s1, char const *s2)
 {
 	char	*str;
 	size_t	i;
-	size_t	size_s1;
-	size_t	size_s2;
+	size_t	j;
 
 	i = 0;
-	if (s1 && s2)
+	j = 0;
+	if (!s1 || !s2)
 		return (NULL);
-	size_s1 = ft_strlen(s1);
-	size_s2 = ft_strlen(s2);
-	str = malloc((size_s1 + size_s2 + 1) * sizeof(char));
+	str = malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
 	if (!str)
 		return (NULL);
-	while (s1 || s2)
+	while (s1[i])
 	{
-		while (!s1)
-		{
-			str[i] = s1[i];
-			i++;
-		}
-		while (!s2)
-		{
-			str[size_s1 + i] = s2[i];
-			i++;
-		}
-		str[i] = '\0';
+		str[j++] = s1[i++];
 	}
+	i = 0;
+	while (s2[i])
+	{
+		str[j++] = s2[i++];
+	}
+	str[j] = '\0';
 	return (str);
 }
+
+// int	main(void)
+// {
+// 	const char	*s1;
+// 	const char	*s2;
+
+// 	s1 = "Mubina";
+// 	s2 = "Mubina";
+// 	printf("%s\n", ft_strjoin(s1, s2));
+// }
