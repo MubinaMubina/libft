@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/05 03:40:40 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/05 05:51:43 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/07 20:16:23 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		len = ft_strlen(s) - start;
 	arr = malloc((len + 1) * sizeof(char));
 	if (!arr)
-		return(NULL);
+		return (NULL);
 	while (i < len)
 	{
 		arr[i] = s[start + i];
