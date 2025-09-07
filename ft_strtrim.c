@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 02:04:42 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/08 03:16:14 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/08 04:14:46 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,23 +47,27 @@
 char	*ft_strtrim(const char *s1, const char *set)
 {
 	char	*result;
-	size_t start;
-	size_t end;
-	size_t len;
-	
+	size_t	start;
+	size_t	end;
+	size_t	len;
+
 	if (!s1 || !set)
 		return (NULL);
 	start = 0;
-	while (s1[start] && strchr(set, s1[start]))
+	while (s1[start] && ft_strchr(set, s1[start]))
 		start++;
-	end = strlen(s1);
-	while (end > start && strchr(set, s1[end - 1]))
+	end = ft_strlen(s1);
+	while (end > start && ft_strchr(set, s1[end - 1]))
 		end--;
 	len = end - start;
 	result = malloc(len + 1);
 	if (!result)
 		return (NULL);
-	strncpy(result, s1 + start, len);
+	ft_memcpy(result, s1 + start, len);
 	result[len] = '\0';
 	return (result);
 }
+// int	main(void)
+// {
+// 	printf("%s\n", ft_strtrim("ABABABMubina ibrahiaBABABa", "ABab"));
+// }
