@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 03:02:19 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/09 04:30:56 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/09 06:22:27 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,5 +53,7 @@ char	**ft_split(char const *s, char c);
 char	*ft_itoa(int n);
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char));
 void	ft_striteri(char *s, void (*f)(unsigned int, char *));
+int		int_len(long nbr);
+char	*conversion(int len);
 
 #endif
