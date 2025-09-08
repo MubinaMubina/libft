@@ -6,11 +6,41 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 01:45:18 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/09 06:07:56 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/09 06:17:45 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+
+int		int_len(long nbr);
+char	*conversion(int len);
+
+int	*ft_itoa(int n)
+{
+	int		len;
+	int		i;
+	char	*result;
+	long	nbr;
+
+	nbr = n;
+	len = int_len(nbr);
+	result = conversion(len);
+	if (!result)
+		return (NULL);
+	if (nbr < 0)
+		nbr = -nbr;
+	i = len - 1;
+	while (nbr != 0)
+	{
+		result[i] = ((nbr % 10) + 48);
+		nbr = nbr / 10;
+		i--;
+	}
+	if (n < 0)
+		result[0] = '-';
+	result[len] = '\0';
+	return (result);
+}
 
 int	int_len(long nbr)
 {
@@ -40,31 +70,4 @@ char	*conversion(int len)
 	if (!tmp)
 		return (NULL);
 	tmp[0] = '\0';
-}
-
-int	*ft_itoa(int n)
-{
-	int		len;
-	int		i;
-	char	*result;
-	long	nbr;
-
-	nbr = n;
-	len = int_len(nbr);
-	result = conversion(len);
-	if (!result)
-		return (NULL);
-	if (nbr < 0)
-		nbr = -nbr;
-	i = len - 1;
-	while (nbr != 0)
-	{
-		result[i] = ((nbr % 10) + 48);
-		nbr = nbr / 10;
-		i--;
-	}
-	if (n < 0)
-		result[0] = '-';
-	result[len] = '\0';
-	return (result);
 }
