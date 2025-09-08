@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 04:23:40 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/09 04:26:55 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/09 06:08:14 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ char	*get_word(char *s, char c)
 	int		i;
 
 	len = word_len(s, c);
-	word = malloc(len + 1);
+	word = (char *)malloc(len + 1);
 	i = 0;
 	if (!word)
 		return (NULL);
@@ -82,17 +82,40 @@ void	fill_result(char **result, char *s, char c)
 	result[i] = NULL;
 }
 
-char	**ft_split(char *s, char c)
+char	**ft_split(char const *s, char c)
 {
 	char	**result;
 	int		words;
+	char	temp_s;
 
+	temp_s = (char)s;
 	if (!s)
 		return (NULL);
 	words = count_words(s, c);
 	result = malloc((words + 1) * sizeof(char *));
 	if (!result)
 		return (NULL);
-	fill_result(result, s, c);
+	fill_result(result, temp_s, c);
 	return (result);
 }
+
+// int	main(void)
+// {
+// 	char *test = "hello,world,this,is,a,test";
+// 	char **result = ft_split(test, ',');
+// 	int i = 0;
+
+// 	printf("Original string: %s\n", test);
+// 	while (result[i])
+// 	{
+// 		printf("Word %d: %s\n", i, result[i]);
+// 		i++;
+// 	}
+
+// 	i = 0;
+// 	while (result[i])
+// 		free(result[i++]);
+// 	free(result);
+
+// 	return (0);
+// }
