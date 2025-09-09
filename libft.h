@@ -6,13 +6,14 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 03:02:19 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/10 02:59:58 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/10 06:35:12 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 
+# include <limits.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>

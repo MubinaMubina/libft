@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 02:38:47 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/10 04:50:06 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/10 06:15:59 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,9 @@ int	ft_lstsize(t_list *lst)
 	tmp = lst;
 	i = 0;
 	while (tmp)
+	{
 		tmp = tmp->next;
-	i++;
-	retutn(i);
+		i++;
+	}
+	return (i);
 }

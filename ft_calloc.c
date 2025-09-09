@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/04 02:28:52 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/05 06:46:00 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/10 06:43:33 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,22 +15,19 @@
 void	*ft_calloc(size_t count, size_t size)
 {
 	unsigned char	*temp;
-	unsigned char	*p_temp;
 	size_t			i;
 
 	i = 0;
 	temp = malloc(count * size);
-	p_temp = temp;
 	if (!temp)
 		return (NULL);
 	while (i < count * size)
 	{
-		*temp++ = 0;
+		temp[i] = 0;
 		i++;
 	}
-	return (p_temp);
+	return (temp);
 }
-
 // int	main(void)
 // {
 // 	size_t i;
@@ -46,4 +43,4 @@ void	*ft_calloc(size_t count, size_t size)
 // 		printf("after iteration, %zu\n", i);
 // 		i++;
 // 	}
-// }
+// }void	*ft_calloc(size_t count, size_t size)

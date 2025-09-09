@@ -6,13 +6,14 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 02:38:04 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/10 02:45:33 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/10 06:09:12 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void ft_lstdelone(t_list *lst, void (*del)(void	*))
+void	ft_lstdelone(t_list *lst, void (*del)(void *))
 {
-	
+	del(lst->content);
+	free(lst);
 }
