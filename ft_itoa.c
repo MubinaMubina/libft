@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 01:45:18 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/09 06:25:19 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/09 06:35:30 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int		int_len(long nbr);
 char	*conversion(int len);
 
-int	*ft_itoa(int n)
+char	*ft_itoa(int n)
 {
 	int		len;
 	int		i;
@@ -56,7 +56,7 @@ int	int_len(long nbr)
 		count++;
 	while (nbr != 0)
 	{
-		nbr / 10;
+		nbr = nbr / 10;
 		count++;
 	}
 	return (count);
@@ -69,5 +69,6 @@ char	*conversion(int len)
 	tmp = malloc((len + 1) * sizeof(char));
 	if (!tmp)
 		return (NULL);
-	tmp[0] = '\0';
+	tmp[0] = '0';
+	return (tmp);
 }
