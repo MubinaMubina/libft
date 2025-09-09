@@ -6,46 +6,44 @@
 #    By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/29 02:53:27 by mmubina           #+#    #+#              #
-#    Updated: 2025/09/08 05:08:53 by mmubina          ###   ########.fr        #
+#    Updated: 2025/09/10 02:34:44 by mmubina          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = libft.a
+SRCS			=	ft_isalnum.c ft_isprint.c ft_memcmp.c  ft_putchar_fd.c ft_split.c \
+					ft_strlcat.c ft_strncmp.c ft_substr.c ft_atoi.c ft_isalpha.c \
+					ft_itoa.c ft_memcpy.c  ft_putendl_fd.c ft_strchr.c  ft_strlcpy.c \
+					ft_strnstr.c ft_tolower.c ft_bzero.c   ft_isascii.c \
+					ft_memmove.c ft_putnbr_fd.c  ft_strdup.c  ft_strlen.c  ft_strrchr.c \
+					ft_toupper.c ft_calloc.c  ft_isdigit.c ft_memchr.c  ft_memset.c  \
+					ft_putstr_fd.c  ft_strjoin.c ft_strmapi.c ft_strtrim.c
+OBJS			= $(SRCS:.c=.o)
 
-CC = cc
+BONUS			=	ft_lstadd_back.c ft_lstadd_front.c ft_lstclear.c \
+					ft_lstdelone.c ft_lstiter.c ft_lstlast.c \
+					ft_lstmap.c ft_lstnew.c ft_lstsize.c
+BONUS_OBJS		= $(BONUS:.c=.o)
 
-CFLAGS = -Wall -Wextra -Werror
+CC				= gcc
+RM				= rm -f
+CFLAGS			= -Wall -Wextra -Werror -I.
 
-SRC = 	ft_atoi.c ft_isalpha.c ft_memchr.c ft_memset.c ft_strlcpy.c \
-		ft_strrchr.c ft_bzero.c ft_isascii.c ft_memcmp.c ft_strchr.c \
-		ft_strlen.c ft_tolower.c ft_calloc.c ft_isdigit.c ft_memcpy.c \
-		ft_strdup.c ft_strncmp.c ft_toupper.c ft_isalnum.c ft_isprint.c \
-		ft_memmove.c ft_strlcat.c ft_strnstr.c ft_substr.c ft_strjoin.c \
-		ft_strtrim.c ft_putchar_fd.c ft_putstr_fd.c ft_putendl_fd.c \
-		ft_putnbr_fd.c
+NAME			= libft.a
 
-OBJDIR = build
+all:			$(NAME)
 
-OBJ = $(addprefix $(OBJDIR)/,$(SRC:.c=.o))
-
-all: $(NAME)
-
-$(NAME): $(OBJ)
-	ar rcs $(NAME) $(OBJ)
-
-# making .o files in OBJDIR (build, which is a directory)
-$(OBJDIR)/%.o: %.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(OBJDIR):
-	mkdir -p $(OBJDIR)
+$(NAME):		$(OBJS)
+				ar rcs $(NAME) $(OBJS)
 
 clean:
-	rm -rf $(OBJDIR)
+				$(RM) $(OBJS) $(BONUS_OBJS)
 
-fclean: clean
-	rm -f $(NAME)
+fclean:			clean
+				$(RM) $(NAME)
 
-re: fclean all
+re:				fclean $(NAME)
 
-.PHONY: all clean fclean re
+bonus:			$(OBJS) $(BONUS_OBJS)
+				ar rcs $(NAME) $(OBJS) $(BONUS_OBJS)
+
+.PHONY:			all clean fclean re bonus

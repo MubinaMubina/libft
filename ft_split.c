@@ -6,13 +6,13 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 04:23:40 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/09 06:08:14 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/10 02:53:32 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	count_words(char *s, char c)
+static int	count_words(const char *s, char c)
 {
 	int	count;
 
@@ -29,7 +29,7 @@ int	count_words(char *s, char c)
 	return (count);
 }
 
-int	word_len(char *s, char c)
+static int	word_len(const char *s, char c)
 {
 	int	len;
 
@@ -42,17 +42,17 @@ int	word_len(char *s, char c)
 	return (len);
 }
 
-char	*get_word(char *s, char c)
+static char	*get_word(const char *s, char c)
 {
 	int		len;
 	char	*word;
 	int		i;
 
 	len = word_len(s, c);
-	word = (char *)malloc(len + 1);
-	i = 0;
+	word = malloc(len + 1);
 	if (!word)
 		return (NULL);
+	i = 0;
 	while (i < len)
 	{
 		word[i] = s[i];
@@ -62,7 +62,7 @@ char	*get_word(char *s, char c)
 	return (word);
 }
 
-void	fill_result(char **result, char *s, char c)
+static void	fill_result(char **result, const char *s, char c)
 {
 	int	i;
 
@@ -86,16 +86,14 @@ char	**ft_split(char const *s, char c)
 {
 	char	**result;
 	int		words;
-	char	temp_s;
 
-	temp_s = (char)s;
 	if (!s)
 		return (NULL);
 	words = count_words(s, c);
 	result = malloc((words + 1) * sizeof(char *));
 	if (!result)
 		return (NULL);
-	fill_result(result, temp_s, c);
+	fill_result(result, s, c);
 	return (result);
 }
 
@@ -111,11 +109,4 @@ char	**ft_split(char const *s, char c)
 // 		printf("Word %d: %s\n", i, result[i]);
 // 		i++;
 // 	}
-
-// 	i = 0;
-// 	while (result[i])
-// 		free(result[i++]);
-// 	free(result);
-
-// 	return (0);
 // }

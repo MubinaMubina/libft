@@ -6,14 +6,14 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 01:45:18 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/09 06:35:30 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/10 02:56:14 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int		int_len(long nbr);
-char	*conversion(int len);
+static int	int_len(long nbr);
+static char	*conversion(int len);
 
 char	*ft_itoa(int n)
 {
@@ -42,7 +42,7 @@ char	*ft_itoa(int n)
 	return (result);
 }
 
-int	int_len(long nbr)
+static int	int_len(long nbr)
 {
 	int	count;
 
@@ -62,7 +62,7 @@ int	int_len(long nbr)
 	return (count);
 }
 
-char	*conversion(int len)
+static char	*conversion(int len)
 {
 	char	*tmp;
 

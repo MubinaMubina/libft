@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 01:45:21 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/09 07:04:50 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/09 07:21:23 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	i = 0;
 	if (!s || !f)
 		return (NULL);
-	tmp = malloc(ft_strlen(s) * sizeof(char));
+	tmp = malloc((ft_strlen(s) + 1) * sizeof(char));
 	if (!tmp)
 		return (NULL);
 	while (i < ft_strlen(s))
