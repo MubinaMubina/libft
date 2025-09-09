@@ -6,7 +6,7 @@
 #    By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/29 02:53:27 by mmubina           #+#    #+#              #
-#    Updated: 2025/09/10 02:34:44 by mmubina          ###   ########.fr        #
+#    Updated: 2025/09/10 06:54:17 by mmubina          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,6 +22,7 @@ OBJS			= $(SRCS:.c=.o)
 BONUS			=	ft_lstadd_back.c ft_lstadd_front.c ft_lstclear.c \
 					ft_lstdelone.c ft_lstiter.c ft_lstlast.c \
 					ft_lstmap.c ft_lstnew.c ft_lstsize.c
+					
 BONUS_OBJS		= $(BONUS:.c=.o)
 
 CC				= gcc
