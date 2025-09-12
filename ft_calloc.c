@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/04 02:28:52 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/10 07:24:20 by mmubina          ###   ########.fr       */
+/*   Updated: 2025/09/13 05:29:26 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,8 @@ void	*ft_calloc(size_t count, size_t size)
 
 	i = 0;
 	total = count * size;
-	if (total == 0)
-		return (malloc(0));
-	else if ((long)count < 0 || (long)size < 0)
-		return (0);
+	if (count > 0 && size > 0 && count > (size_t)-1 / size)
+		return (NULL);
 	temp = malloc(total);
 	if (!temp)
 		return (NULL);
