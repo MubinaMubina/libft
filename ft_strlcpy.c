@@ -1,14 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_strlcpy.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/29 21:33:14 by mmubina           #+#    #+#             */
-/*   Updated: 2025/09/08 03:23:37 by mmubina          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "libft.h"
 
@@ -28,13 +17,3 @@ size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 	}
 	return (src_len);
 }
-
-// int	main(void)
-// {
-// 	char	dst[10] = "Mubina";
-// 	char	src[10] = "nothing90";
-// 	size_t	dstsize;
-
-// 	dstsize = 7;
-// 	printf("%zu\n", ft_strlcpy(dst, src, dstsize));
-// }
